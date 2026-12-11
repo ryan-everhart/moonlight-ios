@@ -21,12 +21,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Select newest Xcode 27
+      # Xcode 27.1 = what upstream CI builds with, and the SDK iPhone Duo
+      # needs for full-screen. (27.2 fails with a SwiftBridging module error.)
+      - name: Select Xcode 27.1
         run: |
-          ls -d /Applications/Xcode*.app || true
-          XC=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$XC" ]; then echo "No Xcode 27 on this runner"; exit 1; fi
-          sudo xcode-select -s "$XC/Contents/Developer"
+          sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
           xcodebuild -version
 
       - name: Download dependencies
